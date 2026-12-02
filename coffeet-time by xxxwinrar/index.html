@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CoffeeTime - кофейня у дома</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="logo">☕ CoffeeTime</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false">🌙</button>
+
+    <button class="burger" id="burger" type="button"
+            aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+
+    <nav class="nav" id="siteNav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li><a href="#menu" class="nav__link" data-section="menu">Меню</a></li>
+        <li><a href="#about" class="nav__link" data-section="about">О нас</a></li>
+        <li><a href="#order" class="nav__link" data-section="order">Заказать</a></li>
+        <li><a href="#contacts" class="nav__link" data-section="contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="nav-overlay" id="navOverlay" hidden></div>
+
+<main>
+  <nav class="section-nav" aria-label="Навигация по разделам">
+    <a href="#menu">Меню</a><a href="#composition">Состав</a><a href="#gallery">Галерея</a><a href="#reviews">Отзывы</a><a href="#order">Заказ</a>
+  </nav>
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <h1 class="hero__title">Свежий кофе каждое утро</h1>
+        <p class="hero__text">
+          Обжариваем зёрна на месте, готовим за 3 минуты и доставляем
+          по городу за 15 минут.
+        </p>
+        <a href="#menu" class="btn btn--primary">Смотреть меню</a>
+      </div>
+      <div class="hero__media" aria-hidden="true">☕</div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about__inner">
+      <div class="about__content">
+        <h2 class="section-title">О нас</h2>
+        <p class="about__text">
+          CoffeeTime - небольшая кофейня, где каждая чашка готовится
+          из свежеобжаренных зёрен. Мы любим кофе и хотим, чтобы ваше утро
+          начиналось вкусно.
+        </p>
+        <ul class="about__list">
+          <li>Зёрна обжариваются на месте каждый день</li>
+          <li>Бесплатная доставка по городу за 15 минут</li>
+          <li>Только натуральные ингредиенты без добавок</li>
+          <li>Пс.. По промокоду COFFEE10 ты получишь скидку 10%))</li>
+        </ul>
+      </div>
+      <div class="about__media">
+        <picture><source media="(max-width: 600px)" type="image/webp" srcset="img/about-mobile.webp"><source media="(max-width: 600px)" srcset="img/about-mobile.jpg"><source type="image/webp" srcset="img/about-wide.webp"><img src="img/about-wide.jpg" alt="Свежеобжаренные кофейные зёрна" width="640" height="480" loading="lazy" decoding="async"></picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="container">
+      <h2 class="section-title">Наше меню</h2>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__face card__front">
+              <div class="card__img">
+                <img
+                  src="img/espresso-800.jpg"
+                  srcset="img/espresso-480.jpg 480w,
+                          img/espresso-800.jpg 800w,
+                          img/espresso-1200.jpg 1200w"
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 100vw"
+                  width="640" height="360"
+                  loading="lazy" decoding="async"
+                  alt="Чашка эспрессо">
+              </div>
+              <h3 class="card__title">Эспрессо</h3>
+              <p class="card__text">Классический крепкий кофе из свежеобжаренных зёрен.</p>
+              <div class="card__footer">
+                <span class="card__price">150 ₽</span>
+                <button class="btn btn--small" type="button">Заказать</button>
+              </div>
+            </div>
+            <div class="card__face card__back">
+              <h3 class="card__title">Эспрессо</h3>
+              <p class="card__text">Состав: 100% арабика, 30 мл. Крепкий, насыщенный вкус с лёгкой горчинкой.</p>
+              <button class="btn btn--small" type="button">Заказать · 150 ₽</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__face card__front">
+              <span class="card__badge">🔥 Хит</span>
+              <div class="card__img">
+                <img
+                  src="img/cappuccino-800.jpg"
+                  srcset="img/cappuccino-480.jpg 480w,
+                          img/cappuccino-800.jpg 800w,
+                          img/cappuccino-1200.jpg 1200w"
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 100vw"
+                  width="640" height="360"
+                  loading="lazy" decoding="async"
+                  alt="Чашка капучино">
+              </div>
+              <h3 class="card__title">Капучино</h3>
+              <p class="card__text">Эспрессо с нежной молочной пенкой и корицей.</p>
+              <div class="card__footer">
+                <span class="card__price">220 ₽</span>
+                <button class="btn btn--small" type="button">Заказать</button>
+              </div>
+            </div>
+            <div class="card__face card__back">
+              <h3 class="card__title">Капучино</h3>
+              <p class="card__text">Состав: эспрессо, взбитое молоко, щепотка корицы. Объём 250 мл.</p>
+              <button class="btn btn--small" type="button">Заказать · 220 ₽</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__face card__front">
+              <div class="card__img">
+                <img
+                  src="img/mocha-800.jpg"
+                  srcset="img/mocha-480.jpg 480w,
+                          img/mocha-800.jpg 800w,
+                          img/mocha-1200.jpg 1200w"
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 100vw"
+                  width="640" height="360"
+                  loading="lazy" decoding="async"
+                  alt="Чашка мокко">
+              </div>
+              <h3 class="card__title">Мокко</h3>
+              <p class="card__text">Кофе с шоколадом и взбитыми сливками.</p>
+              <div class="card__footer">
+                <span class="card__price">260 ₽</span>
+                <button class="btn btn--small" type="button">Заказать</button>
+              </div>
+            </div>
+            <div class="card__face card__back">
+              <h3 class="card__title">Мокко</h3>
+              <p class="card__text">Состав: эспрессо, горячий шоколад, молоко, сливки. Объём 300 мл.</p>
+              <button class="btn btn--small" type="button">Заказать · 260 ₽</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="card__face card__front">
+              <span class="card__badge">🔥 Хит</span>
+              <div class="card__img">
+                <img
+                  src="img/latte-800.jpg"
+                  srcset="img/latte-480.jpg 480w,
+                          img/latte-800.jpg 800w,
+                          img/latte-1200.jpg 1200w"
+                  sizes="(min-width: 1024px) 300px, (min-width: 768px) 45vw, 100vw"
+                  width="640" height="360"
+                  loading="lazy" decoding="async"
+                  alt="Стакан латте">
+              </div>
+              <h3 class="card__title">Латте</h3>
+              <p class="card__text">Мягкий кофе с большим количеством горячего молока.</p>
+              <div class="card__footer">
+                <span class="card__price">240 ₽</span>
+                <button class="btn btn--small" type="button">Заказать</button>
+              </div>
+            </div>
+            <div class="card__face card__back">
+              <h3 class="card__title">Латте</h3>
+              <p class="card__text">Состав: эспрессо и много молока с тонким слоем пены. Объём 350 мл.</p>
+              <button class="btn btn--small" type="button">Заказать · 240 ₽</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="composition" id="composition">
+    <div class="container">
+      <h2 class="section-title">Состав и калорийность</h2>
+      <p class="section-note">Пищевая ценность указана ориентировочно для одной порции.</p>
+      <table class="nutrition-table">
+        <thead><tr><th>Напиток</th><th>Состав</th><th>Объём</th><th>Калорийность</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Напиток">Эспрессо</td><td data-label="Состав">100% арабика</td><td data-label="Объём">30 мл</td><td data-label="Калорийность">2 ккал</td></tr>
+          <tr><td data-label="Напиток">Капучино</td><td data-label="Состав">Эспрессо, молоко</td><td data-label="Объём">250 мл</td><td data-label="Калорийность">95 ккал</td></tr>
+          <tr><td data-label="Напиток">Мокко</td><td data-label="Состав">Кофе, шоколад, молоко, сливки</td><td data-label="Объём">300 мл</td><td data-label="Калорийность">230 ккал</td></tr>
+          <tr><td data-label="Напиток">Латте</td><td data-label="Состав">Эспрессо, молоко</td><td data-label="Объём">350 мл</td><td data-label="Калорийность">150 ккал</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Галерея CoffeeTime</h2>
+      <div class="gallery-grid">
+        <button class="gallery-item" type="button" data-full="img/espresso-1200.jpg" aria-label="Открыть фото эспрессо"><img src="img/espresso-480.jpg" alt="Эспрессо" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-full="img/cappuccino-1200.jpg" aria-label="Открыть фото капучино"><img src="img/cappuccino-480.jpg" alt="Капучино" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-full="img/mocha-1200.jpg" aria-label="Открыть фото мокко"><img src="img/mocha-480.jpg" alt="Мокко" loading="lazy"></button>
+        <button class="gallery-item" type="button" data-full="img/latte-1200.jpg" aria-label="Открыть фото латте"><img src="img/latte-480.jpg" alt="Латте" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </dialog>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Отзывы гостей</h2>
+      <div class="reviews-slider" aria-label="Отзывы, прокручиваемая лента">
+        <article class="review-card"><p>«Очень приятный кофе и быстрая доставка!»</p><strong>Анна</strong></article>
+        <article class="review-card"><p>«Капучино с корицей — мой любимый»</p><strong>Илья</strong></article>
+        <article class="review-card"><p>«Удобно оформить заказ прямо на сайте»</p><strong>Мария</strong></article>
+      </div>
+      <p class="section-note">Прокрутите отзывы горизонтально.</p>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-title">
+    <div class="container">
+      <h2 class="section-title" id="order-title">Оформить заказ</h2>
+      <form class="order-form" id="orderForm" novalidate>
+
+        <div class="progress">
+          <p class="progress__text" id="stepText" aria-live="polite">Шаг 1 из 2 — заказ</p>
+          <div class="progress__bar" role="progressbar" aria-labelledby="stepText"
+               aria-valuemin="1" aria-valuemax="2" aria-valuenow="1">
+            <span class="progress__fill" id="stepFill"></span>
+          </div>
+        </div>
+
+        <fieldset class="step" data-step="1">
+          <legend class="step__title">Шаг 1. Что закажем</legend>
+
+          <fieldset class="form-group">
+            <legend class="form-label">Напиток <span class="req" aria-hidden="true">*</span></legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="drink" value="Эспрессо" checked> Эспрессо</label>
+              <label class="option"><input type="radio" name="drink" value="Капучино"> Капучино</label>
+              <label class="option"><input type="radio" name="drink" value="Мокко"> Мокко</label>
+              <label class="option"><input type="radio" name="drink" value="Латте"> Латте</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-label">Объём <span class="req" aria-hidden="true">*</span></legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="size" value="250 мл" checked> 250 мл</label>
+              <label class="option"><input type="radio" name="size" value="350 мл"> 350 мл</label>
+              <label class="option"><input type="radio" name="size" value="450 мл"> 450 мл</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-label">Добавки</legend>
+            <div class="options">
+              <label class="option"><input type="checkbox" name="extra" value="Молоко"> Молоко</label>
+              <label class="option"><input type="checkbox" name="extra" value="Сироп"> Сироп</label>
+              <label class="option"><input type="checkbox" name="extra" value="Корица"> Корица</label>
+              <label class="option"><input type="checkbox" name="extra" value="Маршмеллоу"> Маршмеллоу</label>
+            </div>
+          </fieldset>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="count">Количество</label>
+              <input class="input" id="count" name="count" type="number"
+                     min="1" max="10" step="1" value="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="strength">Крепость: <output id="strengthOut" for="strength">3 из 5</output></label>
+              <input class="range" id="strength" name="strength" type="range"
+                     min="1" max="5" step="1" value="3" aria-describedby="strengthHint">
+              <p class="form-hint" id="strengthHint">1 - мягкий, 5 - очень крепкий</p>
+            </div>
+          </div>
+
+          <fieldset class="form-group">
+            <legend class="form-label">Дополнительные напитки</legend>
+            <div class="item-list" id="itemList"></div>
+            <div>
+              <button type="button" class="btn btn--ghost btn--small-ghost" id="addItem">+ Добавить напиток</button>
+            </div>
+            <p class="form-hint" id="itemHint">Можно добавить до 5 позиций</p>
+          </fieldset>
+
+          <div class="form-group">
+            <label class="form-label" for="comment">Комментарий</label>
+            <textarea class="input input--area" id="comment" name="comment"
+                      rows="3" maxlength="200"
+                      placeholder="Без сахара, пожалуйста"
+                      aria-describedby="commentHint"></textarea>
+            <p class="form-hint" id="commentHint"><span id="charCount">0</span> / 200 символов</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photo">Фото-пример (необязательно)</label>
+            <input class="input input--file" id="photo" name="photo" type="file"
+                   accept="image/*" aria-describedby="photoHint">
+            <p class="form-hint" id="photoHint">Изображение до 5 МБ - и не байта больше..</p>
+            <figure class="photo-preview" id="photoPreview" hidden>
+              <img id="photoImg" alt="">
+              <figcaption id="photoName"></figcaption>
+            </figure>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" hidden>
+          <legend class="step__title">Шаг 2. Доставка и оплата</legend>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Имя <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="name" name="name" type="text"
+                     placeholder="Иван" required minlength="2" maxlength="40"
+                     autocomplete="given-name" aria-describedby="nameHint">
+              <p class="form-hint" id="nameHint">Как к вам обращаться</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Телефон <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="tel"
+                     placeholder="+7 (900) 000-00-00" required maxlength="18"
+                     pattern="\+7\s?\(?\d{3}\)?\s?\d{3}-?\d{2}-?\d{2}"
+                     autocomplete="tel" title="Формат: +7 (900) 000-00-00"
+                     aria-describedby="phoneHint">
+              <p class="form-hint" id="phoneHint">Для связи с курьером.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">E-mail</label>
+            <input class="input" id="email" name="email" type="email"
+                   placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <fieldset class="form-group form-box">
+            <legend class="form-label">Адрес и время доставки</legend>
+
+            <div class="form-group">
+              <label class="form-label" for="address">Адрес <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="address" name="address" type="text"
+                     placeholder="ул. Кофейная, 12, кв. 3" required
+                     list="streets" autocomplete="off"
+                     aria-describedby="addressHint">
+              <datalist id="streets">
+              <option value="ул. Кофейная"></option>
+              <option value="ул. Тверская"></option>
+              <option value="ул. Арбат"></option>
+              <option value="ул. Покровка"></option>
+              <option value="ул. Остоженка"></option>
+              <option value="ул. Пятницкая"></option>
+              <option value="ул. Маросейка"></option>
+              <option value="Ленинский проспект"></option>
+              <option value="Кутузовский проспект"></option>
+              <option value="Рязанский проспект"></option>
+              </datalist>
+              <p class="form-hint" id="addressHint">Начните вводить улицу и выберите её из списка, затем допишите дом и квартиру</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="date">Дата доставки <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="date" name="date" type="date" required
+                       aria-describedby="dateHint">
+                <p class="form-hint" id="dateHint">Не раньше сегодняшнего дня</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="time">Время доставки <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="time" name="time" type="time"
+                       min="08:00" max="21:00" value="09:00" required
+                       aria-describedby="timeHint">
+                <p class="form-hint" id="timeHint">С 08:00 до 21:00</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-group form-box promo-box">
+            <label class="form-label" for="promo">Промокод</label>
+            <div class="promo-row">
+              <input class="input" id="promo" name="promo" type="text"
+                     placeholder="COFFEE10" pattern="[A-Z0-9]{4,10}"
+                     autocomplete="off" spellcheck="false"
+                     title="Латинские заглавные буквы и цифры, 4–10 символов"
+                     aria-describedby="promoHint promoStatus">
+              <button type="button" class="btn btn--ghost btn--small-ghost" id="promoBtn">Применить</button>
+            </div>
+            <p class="form-hint" id="promoHint">Латинские заглавные буквы и цифры, 4–10 символов</p>
+            <p class="form-hint" id="promoStatus" role="status" aria-live="polite"></p>
+            <p class="summary">
+              <span class="summary__label">К оплате</span>
+              <output class="summary__value" id="totalOut" for="count promo">0 ₽</output>
+              <span class="summary__note" id="discountNote"></span>
+            </p>
+          </div>
+
+          <fieldset class="form-group">
+            <legend class="form-label">Способ оплаты <span class="req" aria-hidden="true">*</span></legend>
+            <div class="options">
+              <label class="option"><input type="radio" name="payment" value="Картой онлайн" required> Картой онлайн</label>
+              <label class="option"><input type="radio" name="payment" value="Наличными курьеру" required> Наличными курьеру</label>
+              <label class="option"><input type="radio" name="payment" value="QR-код" required> QR-код</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group form-box">
+            <legend class="form-label">Создать аккаунт (необязательно)</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="password">Пароль</label>
+                <input class="input" id="password" name="password" type="password"
+                       minlength="6" maxlength="64" autocomplete="new-password"
+                       aria-describedby="passwordHint">
+                <p class="form-hint" id="passwordHint">Не короче 6 символов</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="passwordConfirm">Повторите пароль</label>
+                <input class="input" id="passwordConfirm" name="passwordConfirm" type="password"
+                       maxlength="64" autocomplete="new-password"
+                       aria-describedby="confirmHint">
+                <p class="form-hint" id="confirmHint">Должен совпадать с паролем</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-label">Как вам наша кофейня?</legend>
+            <div class="rating">
+              <input class="rating__input" type="radio" name="rating" id="star1" value="1"><label class="rating__star" for="star1" title="1 из 5"><span class="visually-hidden">1 из 5</span><span aria-hidden="true">★</span></label>
+              <input class="rating__input" type="radio" name="rating" id="star2" value="2"><label class="rating__star" for="star2" title="2 из 5"><span class="visually-hidden">2 из 5</span><span aria-hidden="true">★</span></label>
+              <input class="rating__input" type="radio" name="rating" id="star3" value="3"><label class="rating__star" for="star3" title="3 из 5"><span class="visually-hidden">3 из 5</span><span aria-hidden="true">★</span></label>
+              <input class="rating__input" type="radio" name="rating" id="star4" value="4"><label class="rating__star" for="star4" title="4 из 5"><span class="visually-hidden">4 из 5</span><span aria-hidden="true">★</span></label>
+              <input class="rating__input" type="radio" name="rating" id="star5" value="5"><label class="rating__star" for="star5" title="5 из 5"><span class="visually-hidden">5 из 5</span><span aria-hidden="true">★</span></label>
+            </div>
+            <p class="form-hint" id="ratingHint">Оценка не выбрана</p>
+          </fieldset>
+
+          <div class="form-group">
+            <label class="option option--check">
+              <input type="checkbox" name="agree" id="agree" required>
+              <span>Согласен с <a class="link" href="#">условиями обработки персональных данных</a>
+                <span class="req" aria-hidden="true">*</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--ghost" id="prevBtn" hidden>← Назад</button>
+          <button type="button" class="btn btn--primary" id="nextBtn">Далее →</button>
+          <button type="submit" class="btn btn--primary" id="submitBtn" hidden>Оформить заказ</button>
+          <button type="reset" class="btn btn--ghost">Сбросить</button>
+        </div>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <template id="itemTemplate">
+        <div class="item-row">
+          <label class="item-row__drink">
+            <span class="visually-hidden">Напиток</span>
+            <select class="input" name="itemDrink"><option>Эспрессо</option><option>Капучино</option><option>Мокко</option><option>Латте</option></select>
+          </label>
+          <label class="item-row__count">
+            <span class="visually-hidden">Количество</span>
+            <input class="input" type="number" name="itemCount" min="1" max="10" step="1" value="1">
+          </label>
+          <button type="button" class="item-row__remove" aria-label="Удалить напиток">🗑</button>
+        </div>
+      </template>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="container footer__inner">
+    <p>© 2026 CoffeeTime. Все права защищены. Сайт создан и адаптирован студентом группы РУП-21 ОГКУиПТ - @xxxwinrar :D</p>
+    <p>г. Москва, ул. Кофейная, 12 · +7 (900) 000-00-00</p>
+    <form class="subscribe" action="#">
+      <input class="subscribe__input" type="email" placeholder="Ваш e-mail" required aria-label="Ваш e-mail">
+      <button class="btn btn--small subscribe__btn" type="submit">Подписаться</button>
+    </form>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a href="#order" class="btn btn--primary">Заказать кофе</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

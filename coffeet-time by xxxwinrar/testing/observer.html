@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Observer — ПЗ №16</title>
+  <style>
+    :root {
+      --color-primary: #2e7d4f;
+      --color-primary-dark: #1f5c3a;
+      --color-heading: #1f5c3a;
+      --color-accent: #3f9d68;
+      --color-bg: #f4faf6;
+      --color-text: #232b26;
+      --color-muted: #5f6b64;
+      --color-surface: #ffffff;
+      --color-border: #dcebe1;
+      --color-field-border: #c9ddd0;
+      --color-head: #e3f3e8;
+      --color-error: #b3261e;
+      --color-success: #1b6b3a;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-primary: #2f8f5b;
+        --color-primary-dark: #25774a;
+        --color-heading: #a5e3bf;
+        --color-accent: #3a9d6b;
+        --color-bg: #151a17;
+        --color-text: #e8ece9;
+        --color-muted: #a7b0aa;
+        --color-surface: #212824;
+        --color-border: #313a35;
+        --color-field-border: #44524a;
+        --color-head: #28352d;
+        --color-error: #ff8a80;
+        --color-success: #9be3b5;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: clamp(1rem, 0.6rem + 2vw, 1.5rem);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-text);
+      background: var(--color-bg);
+    }
+
+    main { width: min(100%, 900px); margin-inline: auto; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+      color: var(--color-heading);
+    }
+
+    h2 { margin: 0 0 8px; font-size: 1rem; color: var(--color-heading); }
+
+    .panel {
+      margin-bottom: 16px;
+      padding: 20px;
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    .field { flex: 1 1 220px; min-width: 0; }
+
+    .timer {
+      min-width: 160px;
+      font-size: clamp(2.25rem, 1.8rem + 2vw, 2.75rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-primary);
+    }
+
+    .timer.running { color: var(--color-success); }
+
+    button {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background: var(--color-primary);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    button.danger { background: var(--color-error); color: #fff; }
+
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      button:not(:disabled):hover { background: var(--color-primary-dark); }
+      button.ghost:not(:disabled):hover { background: var(--color-primary); color: #fff; }
+      button.danger:not(:disabled):hover { opacity: 0.85; background: var(--color-error); }
+    }
+
+    label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--color-heading); }
+
+    select, textarea, input[type=text] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--color-field-border);
+      border-radius: 10px;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font: inherit;
+      font-size: max(16px, 1rem);
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14px; }
+
+    th, td { padding: 8px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+
+    th { background: var(--color-head); }
+
+    .ok { color: var(--color-success); font-weight: 600; }
+    .fail { color: var(--color-error); font-weight: 600; }
+    .note { color: var(--color-muted); font-weight: 600; }
+    .hint { margin: 12px 0 0; font-size: 13px; color: var(--color-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Бланк наблюдателя</h1>
+
+    <section class="panel">
+      <div class="row">
+        <div class="field">
+          <label for="participant">Участник</label>
+          <input id="participant" type="text" placeholder="P1 / P2" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="task">Текущая задача</label>
+          <select id="task">
+            <option value="1">Задача 1 — найти заказ</option>
+            <option value="2">Задача 2 — оформить заказ</option>
+            <option value="3">Задача 3 — применить промокод</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <div class="timer" id="timer" role="timer" aria-live="off">00:00</div>
+        <button id="startBtn" type="button">Старт</button>
+        <button id="stopBtn" class="ghost" type="button" disabled>Стоп</button>
+        <button id="failBtn" class="danger" type="button" disabled>Отказ</button>
+      </div>
+      <p class="hint">«Старт» — участник прочитал задачу. «Стоп» — успех без подсказок. «Отказ» — сдался или понадобилась подсказка.</p>
+    </section>
+
+    <section class="panel">
+      <label for="note">Наблюдение</label>
+      <textarea id="note" placeholder="Что произошло: клики, задержки, цитаты участника..."></textarea>
+      <div class="row" style="margin-top: 12px;">
+        <button id="addBtn" type="button">Добавить запись</button>
+        <button id="exportBtn" class="ghost" type="button">Экспорт в JSON</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Журнал наблюдений</h2>
+      <div class="table-wrap">
+        <table id="log">
+          <thead>
+            <tr>
+              <th>#</th><th>Задача</th><th>Время</th><th>Результат</th><th>Заметка</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const timerEl   = document.getElementById('timer');
+    const startBtn  = document.getElementById('startBtn');
+    const stopBtn   = document.getElementById('stopBtn');
+    const failBtn   = document.getElementById('failBtn');
+    const noteEl    = document.getElementById('note');
+    const taskEl    = document.getElementById('task');
+    const partEl    = document.getElementById('participant');
+    const logBody   = document.querySelector('#log tbody');
+    const exportBtn = document.getElementById('exportBtn');
+
+    const RESULT_LABELS = { ok: 'Успех', fail: 'Отказ', note: 'Заметка' };
+
+    let startTs = 0;
+    let elapsed = 0;
+    let tick = null;
+    let records = [];
+
+    const fmt = ms => {
+      const s = Math.floor(ms / 1000);
+      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    };
+
+    const esc = text => text.replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+
+    function refresh() {
+      timerEl.textContent = fmt(elapsed);
+    }
+
+    startBtn.addEventListener('click', () => {
+      startTs = Date.now();
+      elapsed = 0;
+      refresh();
+      timerEl.classList.add('running');
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      failBtn.disabled = false;
+      tick = setInterval(() => {
+        elapsed = Date.now() - startTs;
+        refresh();
+      }, 200);
+    });
+
+    function finish(result) {
+      clearInterval(tick);
+      elapsed = Date.now() - startTs;
+      refresh();
+      timerEl.classList.remove('running');
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      failBtn.disabled = true;
+
+      records.push({
+        id: records.length + 1,
+        participant: partEl.value.trim() || 'P?',
+        task: taskEl.selectedIndex + 1,
+        timeSec: Math.round(elapsed / 1000),
+        result,
+        note: noteEl.value.trim()
+      });
+
+      noteEl.value = '';
+      renderLog();
+    }
+
+    stopBtn.addEventListener('click', () => finish('ok'));
+    failBtn.addEventListener('click', () => finish('fail'));
+
+    function renderLog() {
+      logBody.innerHTML = records.map(r => `
+        <tr>
+          <td>${r.id}</td>
+          <td>${esc(r.participant)} · Задача ${r.task}</td>
+          <td>${r.timeSec === null ? '—' : fmt(r.timeSec * 1000)}</td>
+          <td class="${r.result}">${RESULT_LABELS[r.result]}</td>
+          <td>${r.note ? esc(r.note) : '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      if (!noteEl.value.trim()) return;
+
+      records.push({
+        id: records.length + 1,
+        participant: partEl.value.trim() || 'P?',
+        task: taskEl.selectedIndex + 1,
+        timeSec: null,
+        result: 'note',
+        note: noteEl.value.trim()
+      });
+
+      noteEl.value = '';
+      renderLog();
+    });
+
+    exportBtn.addEventListener('click', () => {
+      const data = { participant: partEl.value.trim(), exportedAt: new Date().toISOString(), records };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `observer-${data.participant || 'session'}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>

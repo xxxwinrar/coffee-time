@@ -1,0 +1,29 @@
+
+.testing-page { padding: clamp(1rem, 0.6rem + 2vw, 1.5rem) 0 calc(76px + env(safe-area-inset-bottom)); }
+.testing-page main { width: min(100% - 2 * var(--space-inline), 1050px); margin-inline: auto; }
+.testing-page h1 { margin: 0 0 16px; color: var(--color-heading); font-size: var(--step-2); }
+.testing-page h2 { margin: 0 0 10px; color: var(--color-heading); font-size: var(--step-1); }
+.testing-page h3 { color: var(--color-heading); }
+.testing-page p { margin: 0 0 12px; }
+.testing-page .panel { margin: 16px 0; padding: clamp(16px, 2vw, 24px); color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.testing-page .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.testing-page .field { flex: 1 1 220px; min-width: 0; }
+.testing-page label { display: block; margin: 10px 0 6px; color: var(--color-heading); font-weight: 600; }
+.testing-page input:not([type=checkbox]):not([type=radio]), .testing-page select, .testing-page textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 2px solid var(--color-field-border); border-radius: 10px; background: var(--color-bg); color: var(--color-text); font: inherit; font-size: max(16px, 1rem); }
+.testing-page textarea { min-height: 100px; resize: vertical; }
+.testing-page input[type=checkbox], .testing-page input[type=radio] { accent-color: var(--color-primary); }
+.testing-page button { min-height: 44px; margin: 8px 6px 0 0; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--color-primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
+.testing-page button:hover { background: var(--color-primary-dark); }
+.testing-page button.secondary, .testing-page button.ghost { border: 2px solid var(--color-primary); background: transparent; color: var(--color-primary); }
+.testing-page button:focus-visible, .testing-page input:focus-visible, .testing-page select:focus-visible, .testing-page textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.testing-page a { color: var(--color-primary-dark); text-decoration: underline; text-underline-offset: 3px; }
+.testing-page .hint, .testing-page .note { color: var(--color-muted); font-size: var(--step--1); }
+.testing-page .timer { color: var(--color-primary); font-size: clamp(2.25rem, 1.8rem + 2vw, 2.75rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+.testing-page table { width: 100%; margin: 12px 0; border-collapse: collapse; color: var(--color-text); font-size: var(--step--1); }
+.testing-page th, .testing-page td { padding: 10px; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.testing-page th { background: var(--color-surface-alt); color: var(--color-heading); }
+.testing-page .result, .testing-page .ok { color: var(--color-success); font-weight: 700; }
+.testing-page .fail { color: var(--color-error); font-weight: 700; }
+.testing-page .checks label { font-weight: 400; }
+@media (max-width: 640px) { .testing-page .panel { padding: 14px; } .testing-page .table-wrap { overflow-x: auto; } .testing-page table { min-width: 560px; } }
+@media (prefers-reduced-motion: reduce) { .testing-page *, .testing-page *::before, .testing-page *::after { transition-duration: .01ms !important; } }
